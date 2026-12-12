@@ -12,7 +12,10 @@
 #include <stdio.h>
 
 // This guards against excessive memory usage and complex collision
-#define B3_MAX_MESH_CONTACT_TRIANGLES 256
+// (Pyros3D: 2048 - Spa's concrete-block walls are modelled finely, more than 256 triangles round a car's bounds; past the
+// cap the rest were dropped, the wall's faces among them, and a car drove through the wall above Eau Rouge. The two
+// arrays sized by it live on the stack: ~60 KB at 2048)
+#define B3_MAX_MESH_CONTACT_TRIANGLES 2048
 #define B3_MAX_POINTS_PER_TRIANGLE 32
 
 #if B3_ENABLE_VALIDATION
